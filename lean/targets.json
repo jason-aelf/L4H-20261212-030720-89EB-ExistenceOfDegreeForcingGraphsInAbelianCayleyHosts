@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-030720-89EB-ExistenceOfDegreeForcingGraphsInAbelianCayleyHosts",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Rigobert Fokam Souop and Laurent Bitjoka ask whether, for every integer $d\\ge 3$, there exists a finite simple graph $F$ that is nontrivially degree-forcing at level $d$.\n\nSpecifically, does every such $d$ admit an $F$ with $\\Delta(F)\\le d$ and an integer $N\\ge 0$ such that every finite connected simple graph $G$ with $|V(G)|\\ge N$ containing an induced copy of $F$ has no induced embedding into an abelian Cayley host of degree exactly $d$?",
+          "title": "Fokam Souop and Bitjoka’s question on the existence of degree-forcing graphs",
+          "value": "A complete graph gives a uniform upper bound on the order of connected graphs containing it that embed into an abelian Cayley host of the prescribed degree."
+        },
+        "zh": {
+          "statement": "Rigobert Fokam Souop 和 Laurent Bitjoka 问，对每个整数 $d\\ge 3$，是否都存在一个在层级 $d$ 非平凡度数强制的有限简单图 $F$？\n\n具体地说，对每个这样的 $d$，是否存在满足 $\\Delta(F)\\le d$ 的有限简单图 $F$ 和整数 $N\\ge 0$，使得每个含有 $F$ 的诱导副本且满足 $|V(G)|\\ge N$ 的有限连通简单图 $G$，都无法诱导嵌入任何度数恰为 $d$ 的阿贝尔 Cayley 宿主？",
+          "title": "Fokam Souop 与 Bitjoka 的度数强制图存在性问题",
+          "value": "完全图给出了统一的阶数上界，适用于含有该完全图且可诱导嵌入指定度数的阿贝尔 Cayley 宿主的连通图。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Rigobert Fokam Souop",
+          "Laurent Bitjoka"
+        ],
+        "locator": "Section Eight, Problem Three, final sentence, using the preliminaries and the definition of an induced embedding in Section Two.",
+        "path": "README.md",
+        "prior_credit": "Rigobert Fokam Souop and Laurent Bitjoka posed the question. The fixed Trureturing proof supplies a complete-graph witness at every requested degree and proves the sharp bound for that witness.",
+        "revision": "69b6dec36f6be4b80e866ce9b5e0360e3b6632b3",
+        "sha256": "424d99bced36e1cc2494bbdc3f755df817efb6d66e9cf6c8c4cfe5b872a8fcca"
+      },
+      "state": "preparing",
+      "target_digest": "41049009e6db6885b3d68acee9de8ecae9d6130de0202879adb7d18ad0a5c342"
+    }
+  }
 }
