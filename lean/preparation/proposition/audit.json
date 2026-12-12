@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Degree three is included by both the paper and the Lean inequality.",
+      "clause": "degree-and-witness",
+      "conclusion": "The witness exists at each allowed degree. The threshold clause specifies the witness property.",
+      "definitions": "A finite simple graph can be transported to an initial finite interval preserving its adjacency and maximum degree.",
+      "dependencies": "Mathlib supplies finite vertex intervals and maximum degree with decidable adjacency.",
+      "hypotheses": "The bound permits the maximum degree of the witness to equal the chosen host degree.",
+      "nonvacuity": "The fixed result gives a complete graph of the chosen order at every degree in scope.",
+      "quantifiers": "Each natural degree from three onward may have its own witness graph and order threshold.",
+      "scope_and_credit": "The final question in Problem Three belongs to Rigobert Fokam Souop and Laurent Bitjoka.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The threshold inequality includes equality. A threshold can always be raised to zero if it was negative.",
+      "clause": "uniform-exclusion-threshold",
+      "conclusion": "Every eligible graph at or above the cutoff excludes all hosts of the exact prescribed degree.",
+      "definitions": "The order compared with the threshold is the cardinality of the test graph vertex type.",
+      "dependencies": "The clause uses natural number cardinalities and induced graph embeddings supplied by Mathlib.",
+      "hypotheses": "The test graph is finite, simple, connected, has at least two vertices and contains the witness induced.",
+      "nonvacuity": "The fixed theorem exhibits an embeddable test graph with twice the chosen degree in vertices for the complete graph witness.",
+      "quantifiers": "For each chosen witness one threshold is fixed before quantifying over the test graph.",
+      "scope_and_credit": "The paper defines the uniform threshold property in Problem Three. Trureturing supplies a cutoff in its later solution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Graphs of order two are allowed if they meet the threshold and contain the chosen witness.",
+      "clause": "test-graph-domain",
+      "conclusion": "The domain restrictions determine which test graphs are subject to host exclusion.",
+      "definitions": "The finite vertex cardinality gives the order. The simple graph type gives the undirected loopless convention.",
+      "dependencies": "Mathlib supplies the finite cardinality and connectedness used in the antecedent.",
+      "hypotheses": "Section Two imposes connectedness and a minimum of two vertices on the tested graph.",
+      "nonvacuity": "The domain admits connected graphs of arbitrarily large order. The explicit order minimum follows the paper convention.",
+      "quantifiers": "After fixing the witness and threshold, the proposition tests every graph on a finite vertex type.",
+      "scope_and_credit": "The original authors give these graph conventions at the start of Section Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Self-inverse nonzero generators are permitted. Zero is excluded separately.",
+      "clause": "finite-abelian-host",
+      "conclusion": "A candidate host must have the prescribed degree, expressed as exact connection set cardinality.",
+      "definitions": "An additive abelian group and its finite zero-free inverse-closed connection set specify the host.",
+      "dependencies": "Translation in the group identifies the neighbours of each vertex with the connection set.",
+      "hypotheses": "Every generator has its additive inverse in the same set, which gives symmetry in both directions.",
+      "nonvacuity": "Finite abelian hosts of each requested degree exist, as the later attainment theorem demonstrates.",
+      "quantifiers": "The excluded existence quantifier ranges over finite additive abelian group hosts and eligible connection sets.",
+      "scope_and_credit": "The connection set paragraph and Definition Two dot One specify these host conventions in the original paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Reversing the subtraction yields an equivalent adjacency test by inversion symmetry of the connection set.",
+      "clause": "induced-embeddings",
+      "conclusion": "The excluded map must preserve adjacency and reflect it. This also preserves nonadjacency on distinct source vertices.",
+      "definitions": "An induced embedding is an injection preserving and reflecting adjacency, as expressed by the displayed equivalence.",
+      "dependencies": "Mathlib graph embeddings supply injections and adjacency equivalence for both maps.",
+      "hypotheses": "The adjacency test applies to distinct source vertices. Omission of zero excludes host loops.",
+      "nonvacuity": "The attaining connected host contains the witness induced, so the embedding hypotheses have realizations.",
+      "quantifiers": "The hypothesis asks for an induced witness copy and the conclusion denies existence of an induced embedding into an eligible host.",
+      "scope_and_credit": "Definition Two dot One gives host embedding semantics, and Problem Three asks for an induced witness copy.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A host with several components is eligible. Each component has the original host degree by translation.",
+      "clause": "connectedness-and-components",
+      "conclusion": "The connected image lies in one host component, so allowing further components preserves the intended exclusion.",
+      "definitions": "Each host component is a coset of the subgroup generated by the connection set, by Lemma Two dot Three.",
+      "dependencies": "Lemma Two dot Three gives the component reduction. The fixed Lean theorem handles arbitrary additive abelian groups.",
+      "hypotheses": "Lean imposes connectedness on the graph that contains the induced witness copy.",
+      "nonvacuity": "The fixed result also provides a connected attaining host, which witnesses an eligible test graph for its complete graph.",
+      "quantifiers": "Each tested graph is connected. The quantifier over eligible group hosts permits any connection set satisfying the stated conditions.",
+      "scope_and_credit": "The original paper gives the component convention. The later proof bounds the order of the connected embedded graph.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ec9203ea21c665662f9cad62c15c3c8e9ccd331d4679319682e5f3527ef6db83",
+  "repository": "lean4human/L4H-20261212-030720-89EB-ExistenceOfDegreeForcingGraphsInAbelianCayleyHosts",
+  "reviewer_operation": "site-review-h6--FSSyTtpX2b41f6QRkfuQqGHPx5bUrk_56w6AGMc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The final question of Problem Three requests a witness and a uniform order cutoff at every degree from three onward. The preceding definition supplies the witness maximum degree bound and the quantification over sufficiently large connected graphs containing it induced. Section Two supplies the graph order convention, finite additive abelian hosts, the zero-free inverse-closed connection set, exact host degree and induced adjacency. The six clauses cover all these requirements. The preceding classification question and the later sharpness theorem have distinct scopes.",
+  "source_digest": "424d99bced36e1cc2494bbdc3f755df817efb6d66e9cf6c8c4cfe5b872a8fcca",
+  "target_id": "proposition"
+}

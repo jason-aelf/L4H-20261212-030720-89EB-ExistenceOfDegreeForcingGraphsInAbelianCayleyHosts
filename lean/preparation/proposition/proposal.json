@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Rigobert Fokam Souop and Laurent Bitjoka ask whether, for every integer $d\\ge 3$, there exists a finite simple graph $F$ that is nontrivially degree-forcing at level $d$.",
+      "id": "degree-and-witness",
+      "lean_fragment": "∀ d : ℕ, 3 ≤ d →\n    ∃ (m : ℕ) (F : SimpleGraph (Fin m)) (decAdj : DecidableRel F.Adj),\n      letI := decAdj\n      F.maxDegree ≤ d ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Specifically, does every such $d$ admit an $F$ with $\\Delta(F)\\le d$ and an integer $N\\ge 0$ such that every finite connected simple graph $G$ with $|V(G)|\\ge N$ containing an induced copy of $F$ has no induced embedding into an abelian Cayley host of degree exactly $d$?",
+      "id": "uniform-exclusion-threshold",
+      "lean_fragment": "F.maxDegree ≤ d ∧\n      ∃ N : ℕ, ∀ (V : Type v) [Fintype V] (G : SimpleGraph V),\n        G.Connected → 2 ≤ Fintype.card V → N ≤ Fintype.card V →\n        Nonempty (F ↪g G) →\n        ¬ (∃ (A : Type u) (groupA : AddCommGroup A),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the paper's convention that $G$ has at least two vertices.",
+      "id": "test-graph-domain",
+      "lean_fragment": "∃ N : ℕ, ∀ (V : Type v) [Fintype V] (G : SimpleGraph V),\n        G.Connected → 2 ≤ Fintype.card V → N ≤ Fintype.card V →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its abelian Cayley host is $\\operatorname{Cay}(\\Gamma,S)$, where $\\Gamma$ is a finite abelian group written additively and $S\\subseteq\\Gamma\\setminus\\{0\\}$ satisfies $S=-S$ and $|S|=d$.",
+      "id": "finite-abelian-host",
+      "lean_fragment": "¬ (∃ (A : Type u) (groupA : AddCommGroup A),\n          letI := groupA\n          Finite A ∧\n          ∃ S : Finset A, 0 ∉ S ∧ (∀ s ∈ S, -s ∈ S) ∧ S.card = d ∧\n            Nonempty (G ↪g SimpleGraph.addCayley (S : Set A)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An induced embedding is an injection $\\lambda:V(G)\\to\\Gamma$ satisfying\n$$\nuv\\in E(G)\\iff\\lambda(u)-\\lambda(v)\\in S\n$$\nfor every distinct $u,v\\in V(G)$. The same adjacency and nonadjacency requirement applies to the induced copy of $F$ in $G$.",
+      "id": "induced-embeddings",
+      "lean_fragment": "Nonempty (F ↪g G) →\n        ¬ (∃ (A : Type u) (groupA : AddCommGroup A),\n          letI := groupA\n          Finite A ∧\n          ∃ S : Finset A, 0 ∉ S ∧ (∀ s ∈ S, -s ∈ S) ∧ S.card = d ∧\n            Nonempty (G ↪g SimpleGraph.addCayley (S : Set A)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Connectedness is required of $G$. The host may have several components.",
+      "id": "connectedness-and-components",
+      "lean_fragment": "G.Connected → 2 ≤ Fintype.card V → N ≤ Fintype.card V →\n        Nonempty (F ↪g G) →\n        ¬ (∃ (A : Type u) (groupA : AddCommGroup A),\n          letI := groupA\n          Finite A ∧\n          ∃ S : Finset A, 0 ∉ S ∧ (∀ s ∈ S, -s ∈ S) ∧ S.card = d ∧\n            Nonempty (G ↪g SimpleGraph.addCayley (S : Set A)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-69b6dec36f6be4b80e866ce9b5e0360e3b6632b3",
+  "reading": {
+    "en": {
+      "contribution": "The target bounds the maximum degree of the witness and records a single order cutoff that works for all connected graphs containing it as an induced subgraph.",
+      "credit": "Rigobert Fokam Souop and Laurent Bitjoka posed the question at the end of Problem Three. The later Trureturing result gives a complete graph witness at every requested degree and establishes the sharp cutoff for that witness.",
+      "motivation": "The authors ask whether every host degree from three onward has a finite witness whose induced presence rules out abelian Cayley embeddings of sufficiently large connected graphs at that exact degree.",
+      "statement": "Rigobert Fokam Souop and Laurent Bitjoka ask whether, for every integer $d\\ge 3$, there exists a finite simple graph $F$ that is nontrivially degree-forcing at level $d$.\n\nSpecifically, does every such $d$ admit an $F$ with $\\Delta(F)\\le d$ and an integer $N\\ge 0$ such that every finite connected simple graph $G$ with $|V(G)|\\ge N$ containing an induced copy of $F$ has no induced embedding into an abelian Cayley host of degree exactly $d$?",
+      "title": "Fokam Souop and Bitjoka’s question on the existence of degree-forcing graphs"
+    },
+    "zh": {
+      "contribution": "形式化要求见证图满足最大度数限制，并要求同一个阶数阈值适用于所有含该诱导副本的连通图。",
+      "credit": "Rigobert Fokam Souop 和 Laurent Bitjoka 在第三题末句提出这一问题。随后 Trureturing 为每个所问度数给出完全图见证，并确定该见证图的最小排除阈值。",
+      "motivation": "原作者询问，从三度起的每一个宿主度数是否都有一个有限见证图，使足够大的连通图一旦含有它的诱导副本，就无法诱导嵌入恰为该度数的阿贝尔 Cayley 宿主。",
+      "statement": "Rigobert Fokam Souop 和 Laurent Bitjoka 问，对每个整数 $d\\ge 3$，是否都存在一个在层级 $d$ 非平凡度数强制的有限简单图 $F$？\n\n具体地说，对每个这样的 $d$，是否存在满足 $\\Delta(F)\\le d$ 的有限简单图 $F$ 和整数 $N\\ge 0$，使得每个含有 $F$ 的诱导副本且满足 $|V(G)|\\ge N$ 的有限连通简单图 $G$，都无法诱导嵌入任何度数恰为 $d$ 的阿贝尔 Cayley 宿主？",
+      "title": "Fokam Souop 与 Bitjoka 的度数强制图存在性问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-030720-89EB-ExistenceOfDegreeForcingGraphsInAbelianCayleyHosts",
+  "review_scope": {
+    "boundary_cases": "Degree three is included. The test graph convention starts at order two. The cutoff comparison is inclusive. Hosts may have multiple components.",
+    "correspondence": {
+      "conclusion": "Each allowed degree has a finite witness graph of maximum degree at most that degree and an order cutoff. Every eligible test graph has no induced embedding into an abelian Cayley host of exactly that degree.",
+      "correspondence": "Lean presents each finite witness graph on a finite interval. It uses finite vertex cardinality for order, exact connection set cardinality for host degree and induced embeddings for both graph maps.",
+      "definitions": "Nontrivial degree forcing places an upper bound on the witness maximum degree and excludes hosts uniformly above an order cutoff. Abelian Cayley hosts use finite additive abelian groups with zero-free inverse-closed connection sets.",
+      "hypotheses": "The degree is at least three. Each tested graph is finite, simple, connected and has at least two vertices. It meets the cutoff and contains the witness induced.",
+      "reviewer": "site-review-h6--FSSyTtpX2b41f6QRkfuQqGHPx5bUrk_56w6AGMc",
+      "scope": "The final sentence is assessed as a positive existence proposition. The previous question asks for classification at levels strictly above maximum degree plus two. The sharp cutoff proved later concerns the complete graph witness.",
+      "source_statement": "Section Eight, Problem Three, final sentence asks whether a nontrivially degree-forcing graph exists at each degree from three onward."
+    },
+    "dependencies": "The mathematical conventions come from Section Two and the definition in Problem Three. The frozen target uses Mathlib graph and group types.",
+    "domains": "Natural numbers measure degrees, orders and the threshold. Each graph is finite and simple. Host vertex sets carry finite additive abelian group structures.",
+    "nonvacuity": "The witness maximum degree is bounded independently of the exclusion. The fixed declaration gives an eligible connected host containing its witness at an order strictly below its cutoff.",
+    "preparer": "site-publication-69b6dec36f6be4b80e866ce9b5e0360e3b6632b3",
+    "reviewer": "site-review-h6--FSSyTtpX2b41f6QRkfuQqGHPx5bUrk_56w6AGMc",
+    "source_sha256": "424d99bced36e1cc2494bbdc3f755df817efb6d66e9cf6c8c4cfe5b872a8fcca",
+    "target_digest": "41049009e6db6885b3d68acee9de8ecae9d6130de0202879adb7d18ad0a5c342"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rigobert Fokam Souop",
+      "Laurent Bitjoka"
+    ],
+    "locator": "Section Eight, Problem Three, final sentence, using the preliminaries and the definition of an induced embedding in Section Two.",
+    "path": "README.md",
+    "prior_credit": "Rigobert Fokam Souop and Laurent Bitjoka posed the question. The fixed Trureturing proof supplies a complete-graph witness at every requested degree and proves the sharp bound for that witness.",
+    "revision": "69b6dec36f6be4b80e866ce9b5e0360e3b6632b3",
+    "sha256": "424d99bced36e1cc2494bbdc3f755df817efb6d66e9cf6c8c4cfe5b872a8fcca"
+  },
+  "source_digest": "424d99bced36e1cc2494bbdc3f755df817efb6d66e9cf6c8c4cfe5b872a8fcca",
+  "sources": {
+    "README.md": {
+      "sha256": "424d99bced36e1cc2494bbdc3f755df817efb6d66e9cf6c8c4cfe5b872a8fcca"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nuniverse u v\n\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 3 ≤ d →\n    ∃ (m : ℕ) (F : SimpleGraph (Fin m)) (decAdj : DecidableRel F.Adj),\n      letI := decAdj\n      F.maxDegree ≤ d ∧\n      ∃ N : ℕ, ∀ (V : Type v) [Fintype V] (G : SimpleGraph V),\n        G.Connected → 2 ≤ Fintype.card V → N ≤ Fintype.card V →\n        Nonempty (F ↪g G) →\n        ¬ (∃ (A : Type u) (groupA : AddCommGroup A),\n          letI := groupA\n          Finite A ∧\n          ∃ S : Finset A, 0 ∉ S ∧ (∀ s ∈ S, -s ∈ S) ∧ S.card = d ∧\n            Nonempty (G ↪g SimpleGraph.addCayley (S : Set A)))\n",
+    "state": "preparing",
+    "target_digest": "41049009e6db6885b3d68acee9de8ecae9d6130de0202879adb7d18ad0a5c342"
+  },
+  "target_id": "proposition"
+}
